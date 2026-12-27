@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurelia Group — Strategic Corporate Solutions</title>
+    <meta name="description" content="Aurelia Group is a premier corporate advisory and business solutions firm delivering strategic excellence, innovation, and measurable growth.">
+
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#F0F4F8',
+                            100: '#D9E2EC',
+                            600: '#1E3A8A', // Refined Deep Navy
+                            700: '#172554',
+                            900: '#0B1120',
+                        },
+                        gold: {
+                            500: '#B48E4D', // Subtle Corporate Gold Accent
+                            600: '#9A763B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Refined custom scrollbar & smooth reveal transitions */
+        body {
+            background-color: #FAFAFA;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Toast notification animation */
+        #toast {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-600/15 selection:text-brand-900">
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Placeholder Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group focus:outline-none" aria-label="Aurelia Group Home">
+                    <div class="w-10 h-10 rounded-xl bg-brand-900 flex items-center justify-center text-white shadow-md shadow-brand-900/15 group-hover:scale-105 transition-transform">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L2 19h20L12 2z"></path>
+                            <path d="M12 9v10"></path>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="font-display font-bold text-xl tracking-tight text-slate-900 block">Aurelia<span class="text-gold-500">.</span></span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-medium block">Group</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-600">
+                    <a href="#home" class="hover:text-brand-900 transition-colors">Home</a>
+                    <a href="#about" class="hover:text-brand-900 transition-colors">About Us</a>
+                    <a href="#services" class="hover:text-brand-900 transition-colors">Services</a>
+                    <a href="#projects" class="hover:text-brand-900 transition-colors">Projects</a>
+                    <a href="#testimonials" class="hover:text-brand-900 transition-colors">Testimonials</a>
+                    <a href="#contact" class="hover:text-brand-900 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Prominent Get a Quote CTA -->
+                <div class="hidden lg:flex items-center">
+                    <a href="#contact" class="px-6 py-2.5 rounded-full bg-brand-900 text-white text-sm font-semibold hover:bg-brand-600 transition-all shadow-lg shadow-brand-900/15 hover:scale-[1.02] active:scale-[0.98]">
+                        Get a Quote
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 focus:outline-none" aria-label="Toggle Menu" aria-expanded="false">
+                    <svg id="menu-open-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg id="menu-close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Home</a>
+            <a href="#about" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">About Us</a>
+            <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Services</a>
+            <a href="#projects" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Projects</a>
+            <a href="#testimonials" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Testimonials</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Contact</a>
+            <div class="pt-2">
+                <a href="#contact" class="mobile-link block w-full text-center px-5 py-3.5 rounded-xl bg-brand-900 text-white font-semibold hover:bg-brand-600 transition-colors">
+                    Get a Quote
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== HERO SECTION ==================== -->
+        <section id="home" class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden bg-white">
+            <!-- Subtle Background Decorative Gradient -->
+            <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-50 rounded-full blur-3xl opacity-70 -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                    <!-- Hero Copy -->
+                    <div class="lg:col-span-6 reveal active">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-100 text-xs font-semibold text-brand-600 uppercase tracking-wider mb-6">
+                            <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
+                            Trusted Global Partner
+                        </div>
+                        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.1] mb-6">
+                            Elevating enterprises with <span class="text-brand-600">strategic clarity.</span>
+                        </h1>
+                        <p class="text-lg text-slate-600 leading-relaxed max-w-xl mb-10">
+                            We partner with forward-thinking leaders to architect scalable operations, accelerate digital transformation, and deliver enduring commercial value across global markets.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                            <a href="#contact" class="px-8 py-4 rounded-full bg-brand-900 text-white font-semibold text-center hover:bg-brand-600 transition-all shadow-xl shadow-brand-900/15 hover:scale-[1.02] active:scale-[0.98]">
+                                Get Started
+                            </a>
+                            <a href="#services" class="px-8 py-4 rounded-full bg-white border border-slate-300 text-slate-800 font-semibold text-center hover:bg-slate-50 transition-all">
+                                Explore Our Services
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Hero Visual -->
+                    <div class="lg:col-span-6 reveal active">
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-slate-900/10 border border-slate-100 aspect-[4/3]">
+                            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=80"
+                                 onerror="this.src='https://placehold.co/1200x900/0B1120/FFFFFF?text=Aurelia+Group+HQ'"
+                                 alt="Modern Corporate Architecture"
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-900/50 via-transparent to-transparent"></div>
+                            <!-- Floating Credibility Card -->
+                            <div class="absolute bottom-6 left-6 right-6 sm:right-auto bg-white/95 backdrop-blur-md p-5 rounded-2xl shadow-xl border border-white/60">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-xl bg-brand-50 flex items-center justify-center text-brand-600 font-display font-bold text-lg">
+                                        18+
+                                    </div>
+                                    <div>
+                                        <p class="font-display font-bold text-slate-900 text-sm">Years of Excellence</p>
+                                        <p class="text-slate-500 text-xs">Serving 250+ enterprise clients</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== INTRODUCTION: VISION & MISSION ==================== -->
+        <section id="about" class="py-24 bg-slate-50 border-t border-slate-200/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-5 reveal">
+                        <span class="text-gold-600 text-xs font-bold uppercase tracking-[0.2em]">Who We Are</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-3 leading-tight">
+                            Built on integrity, driven by measurable outcomes.
+                        </h2>
+                        <p class="text-slate-600 text-base sm:text-lg leading-relaxed mt-5">
+                            Aurelia Group is a multidisciplinary corporate advisory and solutions firm. We combine deep industry expertise with modern analytical rigor to help organizations navigate complexity and capture new opportunities.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-7 grid sm:grid-cols-2 gap-6 reveal">
+                        <!-- Vision Card -->
+                        <div class="p-8 rounded-3xl bg-white border border-slate-200/70 shadow-sm hover:shadow-lg transition-shadow">
+                            <div class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mb-5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-slate-900 mb-2">Our Vision</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                To be the most trusted strategic partner for ambitious enterprises shaping the future of global commerce and sustainable innovation.
+                            </p>
+                        </div>
+
+                        <!-- Mission Card -->
+                        <div class="p-8 rounded-3xl bg-white border border-slate-200/70 shadow-sm hover:shadow-lg transition-shadow">
+                            <div class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mb-5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-slate-900 mb-2">Our Mission</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                To empower leaders with actionable intelligence, resilient infrastructure, and bespoke solutions that create lasting competitive advantage.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SERVICES SECTION ==================== -->
+        <section id="services" class="py-24 bg-white border-t border-slate-200/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-16 reveal">
+                    <span class="text-gold-600 text-xs font-bold uppercase tracking-[0.2em]">Our Expertise</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-3">
+                        Comprehensive corporate solutions.
+                    </h2>
+                    <p class="text-slate-600 text-lg mt-4">
+                        Tailored services engineered to solve complex operational and strategic challenges.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Service 1 -->
+                    <div class="group p-8 rounded-3xl bg-slate-50 border border-slate-200/70 hover:bg-white hover:shadow-xl hover:shadow-slate-900/5 hover:-translate-y-1 transition-all duration-300 reveal">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-900 text-white flex items-center justify-center mb-6 group-hover:bg-brand-600 transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-slate-900 mb-3">Corporate Strategy</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Market expansion roadmaps, competitive positioning, and M&A advisory tailored to maximize long-term shareholder value.
+                        </p>
+                        <a href="#contact" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 group-hover:translate-x-1 transition-transform">
+                            Learn More <span>&rarr;</span>
+                        </a>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="group p-8 rounded-3xl bg-slate-50 border border-slate-200/70 hover:bg-white hover:shadow-xl hover:shadow-slate-900/5 hover:-translate-y-1 transition-all duration-300 reveal">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-900 text-white flex items-center justify-center mb-6 group-hover:bg-brand-600 transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-slate-900 mb-3">Digital Transformation</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Modernizing legacy systems, cloud architecture, and workflow automation to unlock speed, security, and enterprise agility.
+                        </p>
+                        <a href="#contact" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 group-hover:translate-x-1 transition-transform">
+                            Learn More <span>&rarr;</span>
+                        </a>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="group p-8 rounded-3xl bg-slate-50 border border-slate-200/70 hover:bg-white hover:shadow-xl hover:shadow-slate-900/5 hover:-translate-y-1 transition-all duration-300 reveal">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-900 text-white flex items-center justify-center mb-6 group-hover:bg-brand-600 transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-slate-900 mb-3">Risk & Governance</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Comprehensive compliance frameworks, operational audits, and resilience planning to safeguard your reputation and assets.
+                        </p>
+                        <a href="#contact" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 group-hover:translate-x-1 transition-transform">
+                            Learn More <span>&rarr;</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== WHY CHOOSE US ==================== -->
+        <section class="py-24 bg-brand-900 text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                    <span class="text-gold-500 text-xs font-bold uppercase tracking-[0.2em]">Why Choose Us</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">
+                        The Aurelia Advantage.
+                    </h2>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                    <div class="p-7 rounded-2xl bg-white/5 border border-white/10">
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Professional Expertise</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">Senior advisors with decades of hands-on leadership across global industries.</p>
+                    </div>
+                    <div class="p-7 rounded-2xl bg-white/5 border border-white/10">
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Quality Assurance</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">Rigorous methodologies and peer-reviewed deliverables ensuring zero compromise.</p>
+                    </div>
+                    <div class="p-7 rounded-2xl bg-white/5 border border-white/10">
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Customer Satisfaction</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">A 96% client retention rate built on transparency, trust, and consistent results.</p>
+                    </div>
+                    <div class="p-7 rounded-2xl bg-white/5 border border-white/10">
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Reliable Support</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">Dedicated account teams available when critical decisions cannot wait.</p>
+                    </div>
+                    <div class="p-7 rounded-2xl bg-white/5 border border-white/10 sm:col-span-2 lg:col-span-2">
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Innovative Solutions</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">We blend proven corporate discipline with emerging technologies to keep your organization ahead of market shifts.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FEATURED PROJECTS ==================== -->
+        <section id="projects" class="py-24 bg-slate-50 border-t border-slate-200/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14 reveal">
+                    <div>
+                        <span class="text-gold-600 text-xs font-bold uppercase tracking-[0.2em]">Selected Portfolio</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-3">Featured Projects.</h2>
+                    </div>
+                    <a href="#contact" class="text-sm font-semibold text-brand-600 hover:text-brand-900 transition-colors">
+                        Request Full Case Studies &rarr;
+                    </a>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Project 1 -->
+                    <article class="group rounded-3xl bg-white border border-slate-200/70 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 reveal">
+                        <div class="aspect-[4/3] overflow-hidden bg-slate-200">
+                            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80"
+                                 onerror="this.src='https://placehold.co/900x675/1E3A8A/FFFFFF?text=Global+HQ+Expansion'"
+                                 alt="Meridian Logistics Project"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-7">
+                            <span class="text-xs font-semibold text-gold-600 uppercase tracking-wider">Supply Chain</span>
+                            <h3 class="font-display text-xl font-bold text-slate-900 mt-2">Meridian Global Expansion</h3>
+                            <p class="text-slate-600 text-sm mt-2">Streamlined regional logistics across 12 markets, reducing operating overhead by 28%.</p>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="group rounded-3xl bg-white border border-slate-200/70 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 reveal">
+                        <div class="aspect-[4/3] overflow-hidden bg-slate-200">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80"
+                                 onerror="this.src='https://placehold.co/900x675/0B1120/FFFFFF?text=FinTech+Core'"
+                                 alt="Vanguard Financial Platform"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-7">
+                            <span class="text-xs font-semibold text-gold-600 uppercase tracking-wider">Digital Transformation</span>
+                            <h3 class="font-display text-xl font-bold text-slate-900 mt-2">Apex Capital Core Modernization</h3>
+                            <p class="text-slate-600 text-sm mt-2">Migrated legacy reporting infrastructure to a real-time cloud analytics suite.</p>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article class="group rounded-3xl bg-white border border-slate-200/70 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 reveal">
+                        <div class="aspect-[4/3] overflow-hidden bg-slate-200">
+                            <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=80"
+                                 onerror="this.src='https://placehold.co/900x675/B48E4D/FFFFFF?text=Energy+Transition'"
+                                 alt="Helios Energy Advisory"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-7">
+                            <span class="text-xs font-semibold text-gold-600 uppercase tracking-wider">Strategy & Risk</span>
+                            <h3 class="font-display text-xl font-bold text-slate-900 mt-2">Helios Renewable Transition</h3>
+                            <p class="text-slate-600 text-sm mt-2">Designed a 5-year ESG compliance and capital allocation roadmap for a leading utility.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TESTIMONIALS ==================== -->
+        <section id="testimonials" class="py-24 bg-white border-t border-slate-200/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                    <span class="text-gold-600 text-xs font-bold uppercase tracking-[0.2em]">Client Perspectives</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-3">
+                        Trusted by industry leaders.
+                    </h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <blockquote class="p-8 sm:p-10 rounded-3xl bg-slate-50 border border-slate-200/70 reveal">
+                        <p class="text-lg text-slate-700 leading-relaxed font-medium">
+                            "Aurelia Group brought structure and clarity to our most complex international expansion. Their strategic insight paid for itself within the first quarter."
+                        </p>
+                        <footer class="mt-6 flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-full bg-brand-900 text-white flex items-center justify-center font-bold text-sm">RS</div>
+                            <div>
+                                <div class="font-display font-bold text-slate-900">Richard Sterling</div>
+                                <div class="text-xs text-slate-500">Chief Operating Officer, Meridian Logistics</div>
+                            </div>
+                        </footer>
+                    </blockquote>
+
+                    <blockquote class="p-8 sm:p-10 rounded-3xl bg-slate-50 border border-slate-200/70 reveal">
+                        <p class="text-lg text-slate-700 leading-relaxed font-medium">
+                            "Their combination of executive-level polish and technical depth is rare. They delivered our core modernization on time and ahead of every KPI."
+                        </p>
+                        <footer class="mt-6 flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold text-sm">PK</div>
+                            <div>
+                                <div class="font-display font-bold text-slate-900">Priya Kapoor</div>
+                                <div class="text-xs text-slate-500">Managing Director, Apex Capital</div>
+                            </div>
+                        </footer>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONTACT / GET A QUOTE ==================== -->
+        <section id="contact" class="py-24 bg-slate-50 border-t border-slate-200/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-4xl mx-auto rounded-3xl bg-white border border-slate-200/80 shadow-xl shadow-slate-900/5 p-8 sm:p-12 reveal">
+                    <div class="text-center mb-10">
+                        <span class="text-gold-600 text-xs font-bold uppercase tracking-[0.2em]">Start a Conversation</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-2">Request a Consultation or Quote</h2>
+                        <p class="text-slate-600 mt-3">Share your business objectives and a senior partner will respond within one business day.</p>
+                    </div>
+
+                    <form id="quote-form" class="space-y-6">
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="fullName" class="block text-sm font-medium text-slate-700 mb-2">Full Name</label>
+                                <input type="text" id="fullName" required placeholder="John Doe"
+                                       class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all">
+                            </div>
+                            <div>
+                                <label for="workEmail" class="block text-sm font-medium text-slate-700 mb-2">Work Email</label>
+                                <input type="email" id="workEmail" required placeholder="john@company.com"
+                                       class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="serviceType" class="block text-sm font-medium text-slate-700 mb-2">Area of Interest</label>
+                            <select id="serviceType" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all">
+                                <option>Corporate Strategy</option>
+                                <option>Digital Transformation</option>
+                                <option>Risk & Governance</option>
+                                <option>General Advisory</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="details" class="block text-sm font-medium text-slate-700 mb-2">Project Overview</label>
+                            <textarea id="details" rows="4" required placeholder="Briefly describe your goals, timeline, and key challenges..."
+                                      class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-xl bg-brand-900 hover:bg-brand-600 text-white font-semibold text-base shadow-lg shadow-brand-900/15 transition-all hover:scale-[1.01] active:scale-[0.99]">
+                            Submit Inquiry
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-brand-900 text-slate-300 py-14 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <div class="md:col-span-2">
+                    <a href="#home" class="font-display font-bold text-2xl text-white">Aurelia<span class="text-gold-500">.</span></a>
+                    <p class="text-slate-400 text-sm mt-4 max-w-sm leading-relaxed">
+                        Premier corporate advisory and business solutions dedicated to sustainable growth, innovation, and operational excellence.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold text-sm mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#projects" class="hover:text-white transition-colors">Featured Projects</a></li>
+                        <li><a href="#testimonials" class="hover:text-white transition-colors">Testimonials</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold text-sm mb-4">Contact</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li>contact@aureliagroup.com</li>
+                        <li>+1 (800) 555-0199</li>
+                        <li class="pt-2 flex gap-4">
+                            <a href="#" class="hover:text-gold-500 transition-colors">LinkedIn</a>
+                            <a href="#" class="hover:text-gold-500 transition-colors">X / Twitter</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 Aurelia Group. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-slate-300 transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-slate-300 transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none">
+        <div class="px-5 py-3.5 rounded-2xl bg-brand-900 text-white shadow-2xl border border-white/10 flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span id="toast-text" class="text-sm font-medium">Thank you! Your inquiry has been received.</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // 1. Mobile Navigation Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const openIcon = document.getElementById('menu-open-icon');
+        const closeIcon = document.getElementById('menu-close-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            openIcon.classList.toggle('hidden', isHidden);
+            closeIcon.classList.toggle('hidden', !isHidden);
+            menuBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', () => {
+            if (!mobileMenu.classList.contains('hidden')) toggleMenu();
+        }));
+
+        // 2. Scroll Reveal Animation using IntersectionObserver
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // 3. Consultation / Quote Form Handling with Custom Toast
+        const quoteForm = document.getElementById('quote-form');
+        const toast = document.getElementById('toast');
+        const toastText = document.getElementById('toast-text');
+
+        function showToast(message) {
+            toastText.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 4000);
+        }
+
+        quoteForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('fullName').value.trim();
+            showToast(`Thank you, ${name}! Our team will contact you shortly.`);
+            quoteForm.reset();
+        });
+    </script>
+</body>
+</html>
